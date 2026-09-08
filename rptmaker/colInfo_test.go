@@ -56,13 +56,13 @@ func TestColInfo(t *testing.T) {
 		{
 			ID:          testhelper.MkID("has desc"),
 			desc:        "Description.",
-			expFullDesc: "Description. This column is unheaded.",
+			expFullDesc: "Description.\n\nThis column is unheaded.",
 		},
 		{
 			ID:       testhelper.MkID("has desc and headings"),
 			desc:     "Description.",
 			headings: []string{"Hello", "World"},
-			expFullDesc: "Description. " +
+			expFullDesc: "Description.\n\n" +
 				`This column is headed: "Hello"/"World"`,
 		},
 	}

@@ -72,7 +72,7 @@ const (
 	SRColName   = "sortableAndReportable"
 
 	CIDesc    = "column description."
-	DescInMap = CIDesc + " This column is unheaded."
+	DescInMap = CIDesc + "\n\nThis column is unheaded."
 
 	Alias1           = "alias1"
 	SortableAlias1   = "sortableAlias1"
@@ -84,11 +84,11 @@ var (
 	MkCol   = func(_ P, _ []string) *col.Col { return nil }
 	ColVal  = func(_ T) any { return 0 }
 
-	SortableCI          = NewColInfo[P, T](CIDesc, nil, nil, nil, CmpVals)
-	ReportableCI        = NewColInfo[P, T](CIDesc, nil, MkCol, ColVal, nil)
+	SortableCI          = NewColInfo[P](CIDesc, nil, nil, nil, CmpVals)
+	ReportableCI        = NewColInfo(CIDesc, nil, MkCol, ColVal, nil)
 	BadCINoFunc         = NewColInfo[P, T](CIDesc, nil, nil, nil, nil)
-	SAndRCI             = NewColInfo[P, T](CIDesc, nil, MkCol, ColVal, CmpVals)
-	BadSAndRCINoMkCol   = NewColInfo[P, T](CIDesc, nil, nil, ColVal, CmpVals)
-	BadSAndRCINoColVal  = NewColInfo[P, T](CIDesc, nil, MkCol, nil, CmpVals)
-	BadSAndRCINoCmpVals = NewColInfo[P, T](CIDesc, nil, MkCol, ColVal, nil)
+	SAndRCI             = NewColInfo(CIDesc, nil, MkCol, ColVal, CmpVals)
+	BadSAndRCINoMkCol   = NewColInfo[P](CIDesc, nil, nil, ColVal, CmpVals)
+	BadSAndRCINoColVal  = NewColInfo(CIDesc, nil, MkCol, nil, CmpVals)
+	BadSAndRCINoCmpVals = NewColInfo(CIDesc, nil, MkCol, ColVal, nil)
 )

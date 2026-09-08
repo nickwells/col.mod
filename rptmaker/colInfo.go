@@ -63,7 +63,7 @@ func (ci ColInfo[P, T]) FullDesc() string {
 
 	parts = append(parts, ci.headingDesc())
 
-	return strings.Join(parts, " ")
+	return strings.Join(parts, "\n\n")
 }
 
 // IsSortable returns true if the column can be used for sorting.
