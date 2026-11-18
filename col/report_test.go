@@ -5,7 +5,7 @@ import (
 
 	"github.com/nickwells/col.mod/v6/col"
 	"github.com/nickwells/col.mod/v6/colfmt"
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 func TestNewReport(t *testing.T) {
@@ -28,7 +28,7 @@ func TestNewReport(t *testing.T) {
 		{
 			ID:       testhelper.MkID("bad column"),
 			ExpErr:   testhelper.MkExpErr(badCol0),
-			ExpPanic: testhelper.MkExpPanic(badCol0),
+			ExpPanic: testhelper.MkExpPanicError(badCol0),
 			col1:     col.New(&colfmt.Int{Verb: '😀'}, "bad", "formatter"),
 		},
 		{
@@ -37,7 +37,7 @@ func TestNewReport(t *testing.T) {
 				"column[1]",
 				"column[2]",
 				badFormatVerb),
-			ExpPanic: testhelper.MkExpPanic(
+			ExpPanic: testhelper.MkExpPanicError(
 				"column[1]",
 				"column[2]",
 				badFormatVerb),
@@ -55,15 +55,11 @@ func TestNewReport(t *testing.T) {
 
 		var stdRpt *col.Report
 
-		panicked, panicVal := testhelper.PanicSafe(func() {
+		pi := testhelper.PanicSafe(func() {
 			stdRpt = col.StdRpt(tc.col1, tc.cols...)
 		})
-		testhelper.CheckExpPanicError(t, panicked, panicVal, tc)
+		testhelper.CheckExpPanic(t, pi, tc)
 
-		err = testhelper.DiffVals(newRpt, stdRpt)
-		if err != nil {
-			t.Log(tc.IDStr())
-			t.Errorf("\t: the StdRpt and NewReport values differ: %s", err)
-		}
+		testhelper.DiffAnyVal(t, tc.IDStr(), "report", newRpt, stdRpt)
 	}
 }

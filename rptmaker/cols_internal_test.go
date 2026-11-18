@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 func TestCol_colNames(t *testing.T) {
@@ -82,7 +82,7 @@ func TestCol_colNames(t *testing.T) {
 			slices.Sort(colNames)
 			slices.Sort(tc.expColNames)
 
-			testhelper.DiffStringSlice(t,
+			testhelper.DiffSliceString(t,
 				tc.IDStr(), "column names",
 				colNames, tc.expColNames)
 		})

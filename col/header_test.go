@@ -3,7 +3,7 @@ package col
 import (
 	"testing"
 
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 // rowsAreEqual compares h with h2 and returns true if all the fields
@@ -138,21 +138,21 @@ func TestHdrCreate(t *testing.T) {
 			ID:       testhelper.MkID("bad repeat header: zero"),
 			hdrOpts:  []HdrOptionFunc{HdrOptRepeat(0)},
 			ExpErr:   testhelper.MkExpErr(badHdrRepeat),
-			ExpPanic: testhelper.MkExpPanic(badHdrRepeat),
+			ExpPanic: testhelper.MkExpPanicError(badHdrRepeat),
 		},
 		{
 			ID:       testhelper.MkID("bad underline rune"),
 			hdrOpts:  []HdrOptionFunc{HdrOptUnderlineWith(rune(0))},
 			ExpErr:   testhelper.MkExpErr(badHdrUnderline),
-			ExpPanic: testhelper.MkExpPanic(badHdrUnderline),
+			ExpPanic: testhelper.MkExpPanicError(badHdrUnderline),
 		},
 	}
 
 	for _, tc := range testCases {
-		panicked, panicVal := testhelper.PanicSafe(func() {
+		pi := testhelper.PanicSafe(func() {
 			_ = NewHeaderOrPanic(tc.hdrOpts...)
 		})
-		testhelper.CheckExpPanicError(t, panicked, panicVal, tc)
+		testhelper.CheckExpPanic(t, pi, tc)
 
 		h, err := NewHeader(tc.hdrOpts...)
 		if testhelper.CheckExpErr(t, err, tc) && err == nil {

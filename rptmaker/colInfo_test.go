@@ -5,7 +5,7 @@ import (
 
 	"github.com/nickwells/col.mod/v6/col"
 	"github.com/nickwells/col.mod/v6/rptmaker"
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 func TestColInfo(t *testing.T) {
@@ -88,7 +88,7 @@ func TestColInfo(t *testing.T) {
 			testhelper.DiffString(t,
 				tc.IDStr(), "Desc",
 				ci.Desc(), tc.desc)
-			testhelper.DiffStringSlice(t,
+			testhelper.DiffSliceString(t,
 				tc.IDStr(), "Headings",
 				ci.Headings(), tc.headings)
 		})

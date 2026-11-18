@@ -10,7 +10,7 @@ import (
 	"github.com/nickwells/col.mod/v6/col"
 	"github.com/nickwells/col.mod/v6/colfmt"
 	"github.com/nickwells/col.mod/v6/rptmaker"
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 var (
@@ -308,7 +308,7 @@ func TestReport_MkCmpFunc(t *testing.T) {
 
 			if err == nil {
 				slices.SortFunc(tc.data, cf)
-				testhelper.DiffValsReport(t,
+				testhelper.DiffAnyVal(t,
 					tc.IDStr(), "sorted data",
 					tc.data, tc.expSortedData)
 			}

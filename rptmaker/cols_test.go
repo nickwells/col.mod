@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/nickwells/col.mod/v6/rptmaker"
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 func TestCols_AddCol(t *testing.T) {
@@ -551,22 +551,22 @@ func TestCols_GetColsAndAliases(t *testing.T) {
 			}
 
 			sc := c.Sortable()
-			testhelper.DiffValsReport(t,
+			testhelper.DiffAnyVal(t,
 				tc.IDStr(), "sortable columns",
 				sc, tc.expSortableCols)
 
 			sa := c.SortableAliases()
-			testhelper.DiffValsReport(t,
+			testhelper.DiffAnyVal(t,
 				tc.IDStr(), "sortable aliases",
 				sa, tc.expSortableAliases)
 
 			rc := c.Reportable()
-			testhelper.DiffValsReport(t,
+			testhelper.DiffAnyVal(t,
 				tc.IDStr(), "reportable columns",
 				rc, tc.expReportableCols)
 
 			ra := c.ReportableAliases()
-			testhelper.DiffValsReport(t,
+			testhelper.DiffAnyVal(t,
 				tc.IDStr(), "reportable aliases",
 				ra, tc.expReportableAliases)
 		})

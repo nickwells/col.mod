@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/nickwells/col.mod/v6/rptmaker"
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 func TestMakeSortColumn(t *testing.T) {
@@ -51,7 +51,7 @@ func TestMakeSortColumn(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.Name, func(t *testing.T) {
 			actSC := rptmaker.MakeSortColumn(testColID, tc.tags)
-			testhelper.DiffValsReport(t,
+			testhelper.DiffAnyVal(t,
 				tc.IDStr(), "sort column",
 				actSC, tc.expSortColumn)
 		})
